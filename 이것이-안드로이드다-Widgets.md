@@ -220,3 +220,84 @@ binding.checkbox3.setOnCheckedChangeListener(checkListener)
 > 이미지를 보여주는 용도로만 사용하는 것이 좋다.
 
 ## ProgressBar
+
+>진행 상태를 나타낸다.
+
+## SeekBar
+
+> 볼륨 조절, 재생 시간 조절 등
+
+max
+
+> 시크바의 최댓값 설정, 기본 100
+
+progress
+
+> 시크바의 처음 시작값을 설정, 기본 0
+
+onProgressChanged
+
+> seekBar (Seekbar): 시크바
+> progress (Int) : 시크바의 progress 값
+> fromUser (Boolean) : 사용자 터치 여부, 사용자에 의한 변경 > true
+
+onStart(Stop)TrackingTouch
+
+>유저가 touch 시작, 끝냈을 때 작동
+
+~~~
+binding.seekBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener{
+    override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+        binding.text.text = "$progress"
+    }
+
+    override fun onStartTrackingTouch(seekBar: SeekBar?) {
+    }
+
+    override fun onStopTrackingTouch(seekBar: SeekBar?) {
+    }
+
+})
+~~~
+
+## RatingBar
+
+> 별점을 매긴다.
+
+numStars
+
+> 전체 표시되는 별의 개수 설정
+
+rating
+
+> 처음 시작값을 설정
+
+stepSize
+
+> 별을 드래그했을 때 움직이는 최소 단위
+> 0.1로 설정하면 별 하나를 10단위로 쪼갠다.
+
+~~~
+binding.ratingBar.setOnRatingBarChangeListener { ratingBar, rating, fromUser ->
+} // SeekBar와 거의 비슷하다.
+~~~
+
+*** SeekBar Interface vs RatingBar Interface
+
+~~~
+public interface OnSeekBarChangeListener {
+    void onSeekBarChanged(SeekBar seekBar, int progress, boolean fromUser);
+    void onStartTrackingTouch(SeekBar seekBar);
+    void onStopTrackingTouch(SeekBar seekBar);
+
+public interface OnRatingBarChangeListener {
+    void onRatingChanged(RatingBar ratingbar, float rating, boolean fromUser);
+}
+~~~
+Seek bar
+
+> 메서드가 2개 이상이여서 메서드를 모두 구현해야 함
+
+Rating bar
+
+> 메서드가 1개면 메서드의 이름을 작성하지 않고 중괄호(람다식)로 축약 가능
