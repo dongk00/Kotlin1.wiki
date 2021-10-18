@@ -102,4 +102,121 @@ inputType
 imeOption
 
 > * 입력 완료 후 이벤트 처리
-> * normal, actionGo,
+
+![image](https://user-images.githubusercontent.com/77681440/137658107-5681a89e-e4d9-4404-b00b-c8db7c55ef14.png)
+
+## ImageButton
+
+* 이미지뷰의 속성을 거의 그대로 사용
+
+* drawable 파일 안에 이미지 파일 다운 > src = "@drawable/파일"
+
+background
+
+> 기본 회색 배경으로 설정
+
+scaleType
+
+>matrix, fixXY, fitStart, fitCenter, fitEnd, center, centerCrop, centerInside
+
+tint
+
+>이미지 영역에 색을 채우는 속성
+
+alpha
+
+> 투명도 조절 0 ~ 1, 1 > 불투명, 0 > 투명
+
+## RadioButton
+
+> * RadioGroup 과 보통 같이 사용 (하나의 단위)
+> * 여러 선택지 중 하나만 선택할 수 있다.
+
+orientation
+
+> 가로, 세로 정렬 결정
+
+checkedButton
+
+>미리 선택되어 있는 라디오버튼 설정
+
+~~~
+<RadioGroup
+    android:id="@+id/radioGroup"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:checkedButton="@id/radio1">
+    <RadioButton
+        android:id="@+id/radio1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <RadioButton
+        android:id="@+id/radio2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <RadioButton
+        android:id="@+id/radio3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</RadioGroup>
+~~~
+~~~
+binding.radioGroup.setOnCheckedChangeListener { group, checkedId ->
+    when(checkedId){
+        R.id.radio1 -> Log.d("RadioButton", "Radio1")
+        R.id.radio2 -> Log.d("RadioButton", "Radio2")
+        R.id.radio3 -> Log.d("RadioButton", "Radio3")
+    }
+}
+~~~
+
+## CheckBox
+
+> * 여러 선택지를 선택할 수 있다.
+
+모든 체크박스에 각각 리스너 달아주기
+~~~
+binding.checkbox1.setOnCheckedChangeListener { buttonView, isChecked ->
+    if(isChecked) Log.d("CheckBox", "check1")
+}
+binding.checkbox2.setOnCheckedChangeListener { buttonView, isChecked ->
+    if(isChecked) Log.d("CheckBox", "check2")
+}
+binding.checkbox3.setOnCheckedChangeListener { buttonView, isChecked ->
+    if(isChecked) Log.d("CheckBox", "check3")
+}
+~~~
+
+리스너를 미리 만들고 적용
+~~~
+val checkListener by lazy {CompoundButton.OnCheckedChangeListener{buttonView: CompoundButton?, isChecked: Boolean ->
+    when(buttonView?.id){
+        R.id.checkbox1 -> Log.d("CheckBox", "check1")
+        R.id.checkbox2 -> Log.d("CheckBox", "check2")
+        R.id.checkbox3 -> Log.d("CheckBox", "check3")
+    }
+}}
+~~~
+
+~~~
+binding.checkbox1.setOnCheckedChangeListener(checkListener)
+binding.checkbox2.setOnCheckedChangeListener(checkListener)
+binding.checkbox3.setOnCheckedChangeListener(checkListener)
+~~~
+
+## Toggle
+
+> 체크박스와 동일, 디자인만 다름 
+
+## Switch
+
+> CompoundButton을 상속받아 사용
+
+## ImageView
+
+> 이미지버튼과 유사
+
+> 이미지를 보여주는 용도로만 사용하는 것이 좋다.
+
+## ProgressBar
