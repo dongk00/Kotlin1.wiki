@@ -209,7 +209,7 @@ override fun onCreateOptionsMenu(menu: Menu?): Boolean {
     })
     return true
 }
-
+~~~
 
 ### ToolBar
 
@@ -226,3 +226,16 @@ override fun onCreateOptionsMenu(menu: Menu?): Boolean {
 > 태블릿과 같은 큰 화면에서는 분할된 독립적 코드로 사용
 >
 > 스마트폰에서는 화면 전환으로 각각의 프래그먼트를 다른 화면처럼 구성
+
+![image](https://user-images.githubusercontent.com/77681440/137936524-58b32f71-5997-4e5b-9912-293f77982787.png)
+
+## Fragment 구현
+
+> * android.fragment 라이브러리에서 프래그먼트 제공
+
+프래그먼트 선언 ( -ktx : 코틀린으로 작성된 라이브러리)
+~~~
+dependencies{
+    implementation 'androidx.fragment:fragment-ktx:1.2.5'
+}
+~~~
