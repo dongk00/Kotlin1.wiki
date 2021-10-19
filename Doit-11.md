@@ -2,8 +2,10 @@
 
 ## 11 - 1 제트팩과 androidx 소개
 
-### 플랫폼 API Application Programming Interface
+### 플랫폼 API
 
+> * Application Programming Interface
+>
 > * ART (Android Runtime) 에서 제공하는 안드로이드 앱의 핵심 라이브러리 (기본 재료)
 >
 > * 자바 클래스, 안드로이드 클래스 모두 플랫폼 API에 해당
@@ -42,4 +44,175 @@ dependencies {
 ~~~
 
 ### ActionBar
+> ![image](https://user-images.githubusercontent.com/77681440/137854005-c760672e-562b-4b3c-80f6-4876829dd8f6.png)
+
+액션바 색상 설정
+
+(Themes.xml)
+~~~
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.프로젝트 이름" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color. --> 액션바와 버튼의 배경색
+        <item name="colorPrimary">@color/purple_500</item> 기본 색상
+        <item name="colorPrimaryVariant">@color/purple_700</item> 그림자 색상
+        <item name="colorOnPrimary">@color/white</item> 전경색(foreground color)
+        <!-- Secondary brand color. --> 활성상태(링크, 체크박스, 라디오버튼, 스위치, 플로팅 액션)
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_700</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+    </style>
+</resources>
+~~~
+
+액션바 숨기기
+
+(Themes.xml)
+~~~
+<style name="Theme.프로젝트 이름" parent="Theme.MaterialComponents.DayNight.NoActionBar"> 로 변경하기
+~~~
+~~~
+<item name="windowActionBar">false</item>
+<item name="windowNoTitle">true</item> 추가하기
+~~~
+
+### 업 버튼 설정
+
+> 앱의 첫 화면이 아닐 때 이전 화면으로 되돌아가는 기능
+
+(AndroidManifest.xml)
+~~~
+<activity
+   android:name=".현재액티비티이름"
+   andoroid:parentActivityName=".돌아갈액티비티이름"> 추가
+
+추가 기능 필요시 Activity 파일에
+override fun onSupportNavigateUp(): Boolean {
+    //todo
+    return super.onSupportNavigateUp()
+} 추가
+~~~
+
+(MainActivity.kt)
+~~~
+supportActionBar?.setDisplayHomeAsUpEnabled(true) -> onCreate 내에 추가
+
+override fun onSupportNavigateUp(): Boolean {
+    //todo
+    onBackPressed() 기능 구현 코드 작성
+    return super.onSupportNavigateUp() 
+}
+~~~
+
+### 메뉴 
+
+> onCreateOptionsMenu() --> 정적인 메뉴 > 주로 사용
 >
+> onPrepareOptionsMenu() --> 동적인 메뉴
+
+메뉴 직접 추가
+~~~
+override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    val menuItem1: MenuItem? = menu?.add(0, 0, 0, "menu1") groupId, itemId, order, title
+    val menuItem2: MenuItem? = menu?.add(0, 1, 0, "menu2")
+    return super.onCreateOptionsMenu(menu)
+}
+
+override fun onOptionsItemSelected(item: MenuItem): Boolean = when(item.itemId){
+    0 -> {true} //todo
+    1 -> {true} //todo
+    else -> super.onOptionsItemSelected(item)
+}
+~~~
+
+xml 메뉴 파일로 추가
+
+> res > New > Android Resource Directory > ResourceType: Menu > menu 디렉토리 안 menu_main.xml 생성
+
+xml menu 속성
+
+> *icon, title
+>
+> *showAsAction
+>
+> never: 항상 오버플로 메뉴로 출력
+>
+> ifRoom: 액션바에 공간이 있으면 액션아이템, 없으면 오버플로 메뉴로 출력
+>
+> always: 항상 액션 아이템으로 출력
+
+
+~~~
+<menu_main.xml>
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu1"
+        android:title="menu1"/>
+    <item
+        android:id="@+id/menu2"
+        android:title="menu2"/>
+    <item
+        android:id="@+id/menu3"
+        android:title="menu3"/>
+</menu>
+
+<Activity>
+override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    menuInflater.inflate(R.menu.menu_main, menu)
+    return super.onCreateOptionsMenu(menu)
+}
+
+override fun onOptionsItemSelected(item: MenuItem): Boolean = when(item.itemId){
+    R.id.menu1 -> {true} //todo
+    R.id.menu2 -> {true} //todo
+    R.id.menu3 -> {true} //todo
+    else -> super.onOptionsItemSelected(item)
+}
+
+~~~
+
+### SearchView
+
+> 액션 바에서 검색 기능 제공
+>
+> 액션 뷰를 메뉴에 적용하려면 actionViewClass 속성을 이용
+
+~~~
+menu_main.xml 파일에 코드 추가
+
+<item
+android:id="@+id/menu_search"
+android:title="search"
+app:showAsAction="always"
+app:actionViewClass="android.widget.SearchView" />
+
+
+Activity.kt 파일에 코드 추가
+override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+    menuInflater.inflate(R.menu.menu_main, menu)
+    val searchView = menu?.findItem(R.id.menu_search)?.actionView as SearchView
+    searchView.setOnQueryTextListener(object: SearchView.OnQueryTextListener{
+        override fun onQueryTextSubmit(query: String?): Boolean {
+            //검색어 변경 이벤트
+            return true
+        }
+
+        override fun onQueryTextChange(newText: String?): Boolean {
+            // 키보드의 검색 버튼을 클릭한 순간의 이벤트
+            return true
+        }
+
+    })
+    return true
+}
+
+
+### ToolBar
+
+> 목적은 액션바와 동일하지만, 툴바는 액션바와 다르게 콘텐츠 안에 포함된다 > 개발자가 직접 제어할 수 있다.
+>
+> 레이아웃 xml에 <androidx.appcompat.widget.Toolbar> 를 추가한다.
