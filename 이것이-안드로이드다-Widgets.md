@@ -229,16 +229,18 @@ binding.checkbox3.setOnCheckedChangeListener(checkListener)
 
 max
 
-> 시크바의 최댓값 설정, 기본 100
+> 시크바의 최댓값 설정  >  기본 100
 
 progress
 
-> 시크바의 처음 시작값을 설정, 기본 0
+> 시크바의 처음 시작값을 설정 > 기본 0
 
 onProgressChanged
 
 > seekBar (Seekbar): 시크바
+>
 > progress (Int) : 시크바의 progress 값
+>
 > fromUser (Boolean) : 사용자 터치 여부, 사용자에 의한 변경 > true
 
 onStart(Stop)TrackingTouch
