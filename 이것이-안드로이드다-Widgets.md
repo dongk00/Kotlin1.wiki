@@ -1,11 +1,3 @@
-~~~
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".MainActivity">
-~~~
 # Text
 
 ![image](https://user-images.githubusercontent.com/77681440/137620585-42cc6dd5-94cd-4dde-af56-5e628f8a27d6.png)
