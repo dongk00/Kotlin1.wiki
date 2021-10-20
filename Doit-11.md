@@ -234,8 +234,112 @@ override fun onCreateOptionsMenu(menu: Menu?): Boolean {
 > * android.fragment 라이브러리에서 프래그먼트 제공
 
 프래그먼트 선언 ( -ktx : 코틀린으로 작성된 라이브러리)
+
 ~~~
 dependencies{
-    implementation 'androidx.fragment:fragment-ktx:1.2.5'
+    implementation 'androidx.fragment:fragment-ktx:1.3.6' (최신버전)
 }
+~~~
+
+프래그먼트 구현
+
+> New > Fragment > Fragment(Blank) 생성 > 밑 코드 빼고 나머지 코드 삭제 가능 > viewBinding 적용
+>
+> 액티비티에 <fragment> 추가 > 프래그먼트를 출력할 뷰 생성 > 동적 제어
+
+Fragment 클래스 생성 > fragment xml 파일 연결 (fragment에 보일 내용은 fragment xml(fragment_test) 파일에 작성)
+~~~
+(...생략...)
+import androidx.fragment.app.Fragment
+class TestFragment : Fragment() {
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_test, container, false)
+    }
+   
+}
+~~~
+
+viewBinding 적용
+~~~
+class TestFragment : Fragment() {
+    lateinit var binding: FragmentTestBinding
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = FragmentTestBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+}
+~~~
+
+액티비티에 <fragment> 추가
+
+> 화면 전환(여러 화면)이 필요할 때 FrameLayout 사용
+>
+> 프래그먼트 하나만 화면에 표시할 때 Fragment 사용 (android: name 추가!)
+~~~
+<activity_main>
+
+<FrameLayout
+    android:id="@+id/frameLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>
+~~~
+
+프래그먼트를 화면에 삽입
+
+> transaction : 여러 개의 의존성이 있는 동작을 한 번에 실행할 때 하나라도 잘못되면 모든 동작을 복구하는 작업 단위
+~~~
+<MainActivity.kt>
+
+val transaction: FragmentTransaction = supportFragmentManager.beginTransaction()
+val fragment = TestFragment()
+transaction.add(R.id.frameLayout, fragment) (프래그먼트가 추가되는 레이아웃, 프래그먼트)
+transaction.commit()
+~~~
+
+> * 프래그먼트를 화면에 삽입하는 메서드
+>
+> add(레이아웃, 프래그먼트) : 프래그먼트를 레이아웃에 추가
+>
+> replace(레이아웃, 프래그먼트) : 레이아웃에 삽입되어 있는 프래그먼트와 교체
+>
+> remove(프래그먼트) : 지정한 프래그먼트 제거
+
+> 그 외 공부해야 할 것: 프래그먼트 생명주기, 프래그먼트 화면 전환, 프래그먼트 값 전달, 트랜잭션
+
+## 11 - 4 RecyclerView
+
+> * RecyclerView = 여러 가지 항목을 나열하는 목록 화면
+>
+> * 구성 요소 -> ViewHolder, Adapter, LayoutManager, ItemDecoration(선택)
+>
+> ViewHolder: 항목을 구성하는 뷰 객체를 가진다. 
+>
+> -> Adapter: 뷰 객체에 적절한 데이터를 대입한다. 
+>
+> -> LayoutManager: 어댑터가 만든 항목 배치를 결정하여 리사이클러 뷰에 출력한다.
+
+리사이클러 뷰 선언
+~~~
+dependencies{
+    implementation'androidx.recyclerview:recyclerview:1.2.1' (최신 버전)
+}
+~~~
+
+레이아웃 xml 파일에 리사이클러 뷰 등록
+~~~
+<androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/recyclerView"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
+~~~
+
+목록에 표시할 항목을 디자인한 레이아웃 xml
+~~~
+
 ~~~
