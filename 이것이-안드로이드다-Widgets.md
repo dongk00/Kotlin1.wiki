@@ -99,6 +99,8 @@ imeOption
 
 # Button
 
+![image](https://user-images.githubusercontent.com/77681440/138043851-90ace89d-9d8f-4a96-af3a-c35685aea4d5.png)
+
 ## ImageButton
 
 * 이미지뷰의 속성을 거의 그대로 사용
@@ -206,6 +208,10 @@ binding.checkbox3.setOnCheckedChangeListener(checkListener)
 ## Switch
 
 > CompoundButton을 상속받아 사용
+
+# Widgets
+
+
 
 ## ImageView
 
