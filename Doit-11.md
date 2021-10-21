@@ -341,5 +341,141 @@ dependencies{
 
 목록에 표시할 항목을 디자인한 레이아웃 xml
 ~~~
+TextView 3개 등록
+<item_main.xml>
 
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/no"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="no"/>
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="2"
+        android:text="title"/>
+
+    <TextView
+        android:id="@+id/description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:text="description"/>
+
+
+</LinearLayout>
 ~~~
+
+뷰 홀더 내 객체에 들어갈 데이터 집합 생성 -> 필요한 정보만큼 매개변수 설정
+~~~
+data class Data(var no: Int, var title: String, var description:String)
+~~~
+
+뷰 홀더 클래스 생성 -> 뷰 객체 선언 : 바인딩으로 해결 , 얻은 data 뷰 객체에 대입 > 뷰 홀더 xml 파일 구성
+~~~
+class MyViewHolder (val binding: ItemMainBinding): RecyclerView.ViewHolder(binding.root){
+
+    fun setData(datas: Data){
+        binding.no.text = "${datas.no}"
+        binding.title.text = "${datas.title}"
+        binding.description.text = "${datas.description}"
+    }
+}
+~~~
+
+어댑터 준비
+
+> onCreateViewHolder() -> 한 화면에 그려지는 아이템 개수만큼 레이아웃 생성
+>
+> getItemCount() -> 목록에 보여줄 아이템의 개수
+>
+> onBindViewHolder() -> 생성된 아이템 레이아웃에 값 입력 후 목록에 출력
+~~~
+class MyAdapter(): RecyclerView.Adapter<MyViewHolder>(){
+
+    var datas = mutableListOf<Data>()
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder =
+        MyViewHolder(ItemMainBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+
+    override fun getItemCount(): Int {
+        return datas.size
+    }
+
+    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+        val data = datas[position]
+        holder.setData(data)
+    }
+}
+~~~
+
+MainActivity 에서 라사이클러뷰 출력
+
+임시 데이터 생성
+~~~
+var datas = mutableListOf<Data>()
+for (no in 1..10){
+    datas.add(Data(no,"title","description"))
+}
+~~~
+
+어댑터 인스턴스에 데이터 삽입 > 출력
+~~~
+var adapter = MyAdapter()
+adapter.datas = datas
+binding.recyclerView.adapter = adapter
+binding.recyclerView.layoutManager = LinearLayoutManager(this)
+~~~
+
+항목 동적 추가 및 제거
+~~~
+datas.add( 새로운 데이터 )
+datas.remove( 기존 데이터 )
+>>
+adapter.notifyDataSetChanged()  추가
+~~~
+
+LayoutManager
+
+> 어댑터로 만든 항목을 리사이클러 뷰에 배치
+>
+> * LinearLayoutManager : 항목을 가로나 세로 방향으로 배치
+~~~
+val layoutManager = LinearLayoutManager(this)
+layoutManager.orientation = LinearLayoutManager.HORIZONTAL //(기본 vertical)
+binding.recyclerView.layoutManager = layoutManager
+~~~
+
+> * GridLayoutManager : 항목을 그리드로 배치
+~~~
+val layoutManager = GridLayoutManager(this, 2 , GridLayoutManager.Horizontal, false)
+binding.recyclerView.layoutManager = layoutManager
+~~~
+> 2 -> 열의 개수
+>
+> GridLayoutManager.Horizontal -> 열의 진행방향을 가로로 설정 , 기본 -> 행의 진행방향을 세로로 설정
+>
+> true: 세로 -> 뷰가 아래부터 배치, 가로 -> 뷰가 오른쪽부터 배치
+>
+> false: 기본
+
+> * StaggeredGridLayoutManager : 뷰를 그리도 구조로 배치 + 뷰의 크기에 맞게 지그재로 형태로 배치
+~~~
+val layoutManager = StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.Vertical)
+binding.recyclerView.layoutManager = layoutManager
+~~~
+
+Item Decoration
+
+> 리사이클러 뷰를 다양하게 꾸밀 때 사용
+>
+> 대부분 ItemDecoration을 상속받는 개발자 클래스를 만들고 꾸미기 작업 진행
